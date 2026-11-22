@@ -1,0 +1,86 @@
+schema = 3
+
+[driver]
+id = "lenpwr-21kk"
+family = "lenpwr"
+name = "lenpwr"
+category = "power"
+status = "alpha"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/Redox-openDriver/lenpwr-21kk"
+keywords = ["battery", "power", "charging", "battery care", "conservation mode", "ACPI", "Lenovo", "ThinkBook", "VPC2004", "Redox"]
+default_language = "ru"
+
+[tags]
+vendor = ["lenovo"]
+class = ["battery", "power"]
+device = ["acpi:PNP0C0A", "acpi:ACPI0003", "acpi:VPC2004"]
+bus = ["acpi", "ec"]
+os = ["linux", "redox"]
+arch = ["x86_64"]
+libc = ["glibc"]
+init = ["systemd", "openrc", "runit", "dinit", "s6"]
+integration = ["power_supply", "acpi", "acpid"]
+laptop = ["lenovo-thinkbook-16-g6-abp-21kk"]
+language = ["ru", "en"]
+
+[text.ru]
+title = "Открытый драйвер батареи и питания с умной зарядкой"
+summary = "Батарея ThinkBook 16 G6 ABP для Redox и Linux: честный прогноз, дневник здоровья батареи и умная зарядка поверх того, что уже умеет система."
+description = """
+lenpwr — мост от батареи, адаптера и режимов зарядки Lenovo к библиотеке vigor.
+На Linux показания берутся у ядра, а батарею, предел зарядки и профили по-прежнему ведут ядро и окружение рабочего стола; служба только добавляет своё и режим, выбранный вручную, не трогает.
+Для Redox есть свой демон: заряд читается прямо из окна памяти контроллера, бережный режим переключается методами Lenovo через acpid; он собран, но в Redox ещё не запускался.
+"""
+disclaimer = "Независимый открытый проект. Не связан с Lenovo; название указано только для обозначения совместимого ноутбука."
+features = [
+  "честный прогноз диапазоном, без скачков от мгновенной нагрузки",
+  "дневник здоровья батареи: износ на 100 циклов и за год, когда ёмкость дойдёт до 80%",
+  "умная зарядка: держит бережные 80% и заряжает полностью к твоему обычному отключению",
+  "объясняет, почему батарея не заряжается, и замечает слабую зарядку",
+  "по умолчанию ничего не меняет; ручной выбор режима в окружении уважается",
+  "systemd, OpenRC, runit, dinit, s6; служба в песочнице",
+]
+
+[text.en]
+title = "Open battery and power driver with smart charging"
+summary = "The ThinkBook 16 G6 ABP battery on Redox and Linux: an honest forecast, a battery health diary and smart charging on top of what the system already does."
+description = """
+lenpwr bridges the battery, the adapter and the Lenovo charging modes to the vigor library.
+On Linux the readings come from the kernel, and the kernel and the desktop still run the battery, the charge limit and the power profiles; the service only adds its own and leaves a mode chosen by hand alone.
+For Redox there is a daemon of its own: it reads the charge straight from the controller's memory window and switches battery care with Lenovo's methods through acpid; it builds but has not run on Redox yet.
+"""
+disclaimer = "An independent open project. Not affiliated with Lenovo; the name only identifies the compatible laptop."
+features = [
+  "an honest forecast as a range, steady under bursts of load",
+  "a battery health diary: wear per 100 cycles and per year, when capacity reaches 80%",
+  "smart charging: holds battery care at 80% and charges fully by your usual unplugging time",
+  "explains why the battery is not charging and notices a weak charger",
+  "changes nothing by default; a mode chosen by hand in the desktop is respected",
+  "systemd, OpenRC, runit, dinit, s6; a sandboxed service",
+]
+
+[[device]]
+bus = "acpi"
+vendor = "Lenovo"
+model = "ThinkBook 16 G6 ABP (21KK)"
+kind = "battery PNP0C0A, adapter ACPI0003, Lenovo VPC2004"
+verified_firmware = ["MNCN33WW"]
+laptops = ["Lenovo ThinkBook 16 G6 ABP (21KK)"]
+
+[platform.linux]
+status = "alpha"
+components = ["lenpwrd", "lenpwr-dev"]
+requirements = ["the kernel's ACPI battery and ideapad-laptop drivers"]
+
+[platform.redox]
+status = "research"
+components = ["lenpwrd"]
+requirements = ["acpid"]
+
+[links]
+readme = "README.md"
+security = "SECURITY.md"
+library = "https://github.com/Redox-openDriver/vigor"
+messages = "https://github.com/Redox-openDriver/drv-i18n"

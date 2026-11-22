@@ -1,0 +1,13 @@
+#!/sbin/openrc-run
+
+description="lenpwr battery and power service (ThinkBook 21KK)"
+command="/usr/local/bin/lenpwrd"
+supervisor="supervise-daemon"
+respawn_delay=2
+respawn_max=0
+output_log="/var/log/lenpwrd.log"
+error_log="/var/log/lenpwrd.log"
+
+depend() {
+	need localmount
+}

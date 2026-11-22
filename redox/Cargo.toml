@@ -1,0 +1,22 @@
+[package]
+name = "lenpwr-redox"
+version = "0.1.0"
+description = "Батарея и питание Lenovo ThinkBook 16 G6 ABP (21KK) в Redox OS: окно памяти контроллера и методы Lenovo через acpid"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/Redox-openDriver/lenpwr-21kk"
+publish = false
+
+[workspace]
+
+[dependencies]
+lenpwr-core = { path = "../core", features = ["service"] }
+vigor = { git = "https://github.com/Redox-openDriver/vigor", tag = "v0.1.0" }
+drv-i18n = { git = "https://github.com/Redox-openDriver/drv-i18n", tag = "v0.1.1" }
+libredox = "0.2"
+redox_syscall = { version = "0.9.5", features = ["std"] }
+common = { git = "https://gitlab.redox-os.org/redox-os/base.git", rev = "8f576d27ee5d028157b001e320affc7b1ec2736b" }
+
+[[bin]]
+name = "lenpwrd"
+path = "src/bin/lenpwrd.rs"

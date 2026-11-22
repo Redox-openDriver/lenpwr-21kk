@@ -1,0 +1,21 @@
+[package]
+name = "lenpwr-linux"
+version = "0.1.0"
+description = "Батарея и питание Lenovo ThinkBook 16 G6 ABP (21KK) на Linux: показания ядра для библиотеки vigor"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+lenpwr-core = { path = "../core", features = ["service"] }
+vigor = { git = "https://github.com/Redox-openDriver/vigor", tag = "v0.1.0" }
+drv-i18n = { git = "https://github.com/Redox-openDriver/drv-i18n", tag = "v0.1.1" }
+libc = "0.2"
+
+[[bin]]
+name = "lenpwr-dev"
+path = "src/bin/lenpwr-dev.rs"
+
+[[bin]]
+name = "lenpwrd"
+path = "src/bin/lenpwrd.rs"

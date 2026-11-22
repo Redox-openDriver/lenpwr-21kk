@@ -1,0 +1,5 @@
+type = process
+command = /usr/local/bin/lenpwrd
+restart = true
+smooth-recovery = true
+logfile = /var/log/lenpwrd.log

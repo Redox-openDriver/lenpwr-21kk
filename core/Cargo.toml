@@ -1,0 +1,16 @@
+[package]
+name = "lenpwr-core"
+version = "0.1.0"
+description = "Батарея и адаптер по ACPI без привязки к ОС: разбор _BIX, _BIF, _BST и _PSR для библиотеки vigor"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+service = ["dep:serde", "dep:toml", "dep:drv-i18n"]
+
+[dependencies]
+vigor = { git = "https://github.com/Redox-openDriver/vigor", tag = "v0.1.0" }
+serde = { version = "1", features = ["derive"], optional = true }
+toml = { version = "1", optional = true }
+drv-i18n = { git = "https://github.com/Redox-openDriver/drv-i18n", tag = "v0.1.1", optional = true }

@@ -1,0 +1,12 @@
+[charging]
+policy = "smart"
+margin = 30
+topping = 60
+before-sleep = 12
+
+[notices]
+low = 20
+critical = 5
+held = true
+full = false
+weak = true
